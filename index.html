@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cloth Simulation</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="images/mushroom-icon.png">
+</head>
+
+<body>
+    <div id="background-layer"></div>
+    <img id="spider-img" src="images/spider.webp" style="display: none;">
+    <div id="slideshow-container"></div>
+    <div id="ui-container">
+        <div id="instructions">
+            Move mouse to PUSH<br>
+            Right Click + Drag to CUT
+        </div>
+
+        <div id="settings">
+            <h3>Physics</h3>
+            <label>
+                Gravity <span id="val-gravity">0.2</span>
+                <input type="range" id="gravity" min="0" max="1" step="0.01" value="0.2">
+            </label>
+            <label>
+                Friction <span id="val-friction">0.99</span>
+                <input type="range" id="friction" min="0.9" max="1.0" step="0.001" value="0.99">
+            </label>
+            <label>
+                Stiffness <span id="val-stiffness">6</span>
+                <input type="range" id="stiffness" min="1" max="20" step="1" value="6">
+            </label>
+
+            <h3>Interaction</h3>
+            <label>
+                Mouse Force <span id="val-mouse">0.4</span>
+                <input type="range" id="mousePush" min="0.1" max="3" step="0.1" value="0.4">
+            </label>
+            <label>
+                Mouse Radius <span id="val-radius">35</span>
+                <input type="range" id="mouseRadius" min="10" max="100" step="5" value="35">
+            </label>
+
+            <h3>Cloth Size</h3>
+            <div class="size-buttons">
+                <button data-cols="30" data-rows="20">Small (30x20)</button>
+                <button data-cols="50" data-rows="35" class="active">Medium (50x35)</button>
+                <button data-cols="70" data-rows="50">Large (70x50)</button>
+                <button data-cols="200" data-rows="90">EXTRA LARGE (200x90)</button>
+            </div>
+        </div>
+
+        <div class="button-row">
+            <button id="spider-btn">Spider Kick: OFF</button>
+        </div>
+
+        <div class="button-row">
+            <button id="color-btn">Change Color</button>
+            <button id="reset-btn">Reset Cloth</button>
+        </div>
+    </div>
+
+    <div id="bottom-controls">
+        <button id="bg-btn" class="mini-btn">Toggle Background</button>
+        <button id="slide-btn" class="mini-btn">Slideshow: OFF</button>
+    </div>
+
+    <canvas id="canvas"></canvas>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
